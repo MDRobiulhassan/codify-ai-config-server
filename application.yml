@@ -18,7 +18,9 @@ eureka:
     prefer-ip-address: true
     hostname: localhost
 
-jwt.secretKey: ${JWT_SECRET_KEY}
+jwt:
+  secret-key: ${JWT_SECRET_KEY}
+  expiration: ${JWT_EXPIRATION}
 
 app:
   frontend:
