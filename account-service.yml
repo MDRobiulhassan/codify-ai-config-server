@@ -15,3 +15,8 @@ stripe:
     key: ${STRIPE_API_KEY}
   webhook:
     secret: ${STRIPE_WEBHOOK_SECRET}
+
+springdoc:
+  swagger-ui:
+    config-url: /api/v1/account/v3/api-docs/swagger-config
+    url: /api/v1/account/v3/api-docs
