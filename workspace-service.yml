@@ -1,6 +1,6 @@
 server:
   port: 9020
-  servlet.context.path: /workspace
+  servlet.context-path: /workspace
 
 spring:
   datasource:
