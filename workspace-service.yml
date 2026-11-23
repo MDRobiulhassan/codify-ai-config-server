@@ -10,8 +10,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   data:
     redis:
-      host: localhost
-      port: 6379
+      host: ${REDIS_URL}
       
 minio:
   url: ${MINIO_URL}
