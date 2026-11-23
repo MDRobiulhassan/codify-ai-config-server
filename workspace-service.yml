@@ -10,7 +10,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   data:
     redis:
-      host: ${REDIS_URL}
+      url: ${REDIS_URL}
       
 minio:
   url: ${MINIO_URL}
