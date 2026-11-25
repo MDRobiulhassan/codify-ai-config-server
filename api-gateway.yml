@@ -26,3 +26,14 @@ spring:
                 - Path=/api/v1/intelligence/**
               filters:
                 - StripPrefix=2
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Account Service
+        url: /api/v1/account/v3/api-docs
+      - name: Workspace Service
+        url: /api/v1/workspace/v3/api-docs
+      - name: Intelligence Service
+        url: /api/v1/intelligence/v3/api-docs
+    urls-primary-name: Account Service
