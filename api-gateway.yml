@@ -9,6 +9,16 @@ app:
       - "/api/v1/account/auth/webhooks/**"
       - "/api/v1/workspace/public/**"
 
+      # Swagger documentation
+      - "/api/v1/account/v3/api-docs/**"
+      - "/api/v1/workspace/v3/api-docs/**"
+      - "/api/v1/intelligence/v3/api-docs/**"
+
+      # Swagger UI
+      - "/swagger-ui/**"
+      - "/swagger-ui.html"
+      - "/v3/api-docs/**"
+
 spring:
   cloud:
     gateway:
