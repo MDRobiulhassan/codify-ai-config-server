@@ -17,3 +17,23 @@ minio:
   access-key: ${MINIO_ACCESS_KEY}
   secret-key: ${MINIO_SECRET_KEY}
   project-bucket: ${MINIO_BUCKET_NAME}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: k8s
+  datasource:
+    url: ${DB_URL}
+    password: ${DB_PASSWORD}
+    username: ${DB_USERNAME}
+  data:
+    redis:
+      host: redis.codify-ai-core.svc.cluster.local
+      port: 6379
+
+minio:
+  url: ${MINIO_URL}
+  access-key: ${MINIO_ACCESS_KEY}
+  secret-key: ${MINIO_SECRET_KEY}
+  project-bucket: ${MINIO_BUCKET_NAME}

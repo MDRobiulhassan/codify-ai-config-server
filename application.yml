@@ -51,3 +51,56 @@ jwt:
 app:
   frontend:
     url: ${FRONTEND_URL}
+  preview:
+    domain: localhost
+    namespace: codify-apps
+    proxy-port: 8090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  health:
+    config:
+      enabled: false
+
+logging:
+  level:
+    org.apache.kafka.clients: WARN
+    org.apache.kafka.common: WARN
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: k8s
+    kafka:
+      bootstrap-servers: kafka.codify-ai-core.svc.cluster.local:9092
+    cloud:
+      discovery:
+        enabled: false
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+jwt:
+  secret-key: ${JWT_SECRET_KEY}
+  expiration: ${JWT_EXPIRATION}
+
+app:
+  frontend:
+    url: ${FRONTEND_URL}
+    preview:
+      domain: ${PREVIEW_DOMAIN}
+      namespace: ${PRVIEW_NAMESPACE}
+      proxy-port: ${PROXY_PORT}
+
+
+ACCOUNT_SERVICE_URI: http://account-service
+WORKSPACE_SERVICE_URI: http://workspace-service
+INTELLIGENCE_SERVICE_URI: http://intelligence-service

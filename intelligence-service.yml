@@ -22,3 +22,20 @@ spring:
       embedding:
         options:
           model: nvidia/nemotron-3.5-lightning:free
+
+---
+spring:
+  config:
+    activate:
+      on-profile: k8s
+  datasource:
+    url: ${DB_URL}
+    password: ${DB_PASSWORD}
+    username: ${DB_USERNAME}
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: nvidia/nemotron-3.5-lightning:free
